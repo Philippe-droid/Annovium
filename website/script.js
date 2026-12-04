@@ -248,6 +248,47 @@
     });
   }
 
+  /* ---------- labelling playground: draw a box, score IoU vs gold ---------- */
+  const stage = $("[data-play]");
+  if (stage) {
+    const svg = $("svg", stage), user = $(".user", svg), goldEl = $(".gold", svg);
+    const gold = { x: +goldEl.getAttribute("x"), y: +goldEl.getAttribute("y"), w: +goldEl.getAttribute("width"), h: +goldEl.getAttribute("height") };
+    const ring = $(".ring"), iouEl = $("[data-iou]"), verdict = $("[data-verdict]"), tip = $("[data-tip]");
+    let start = null;
+    const pt = (e) => { const r = svg.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * 800, y: ((e.clientY - r.top) / r.height) * 450 }; };
+    const setRect = (a, b) => {
+      const x = Math.max(0, Math.min(a.x, b.x)), y = Math.max(0, Math.min(a.y, b.y));
+      const w = Math.min(800, Math.max(a.x, b.x)) - x, h = Math.min(450, Math.max(a.y, b.y)) - y;
+      user.setAttribute("x", x); user.setAttribute("y", y); user.setAttribute("width", w); user.setAttribute("height", h);
+      return { x, y, w, h };
+    };
+    const iou = (a, b) => {
+      const ix = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x));
+      const iy = Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+      const inter = ix * iy, uni = a.w * a.h + b.w * b.h - inter;
+      return uni > 0 ? inter / uni : 0;
+    };
+    const score = (box) => {
+      const v = iou(box, gold);
+      ring.style.setProperty("--p", Math.round(v * 100));
+      iouEl.textContent = v.toFixed(2);
+      if (v >= 0.9) { verdict.textContent = "Expert-level box"; tip.textContent = "That would pass our L3 audit. Seriously, check out the Careers section."; }
+      else if (v >= 0.75) { verdict.textContent = "Solid, nearly there"; tip.textContent = "Our reviewers would ask you to tighten the edges a little. Include the whole wheel and head."; }
+      else if (v > 0) { verdict.textContent = "Needs another pass"; tip.textContent = "This one would be sent back at peer review. Hit Show gold label to compare."; }
+      else { verdict.textContent = "Missed the cyclist"; tip.textContent = "Draw around the person and the bike together."; }
+    };
+    stage.addEventListener("pointerdown", (e) => { start = pt(e); stage.setPointerCapture(e.pointerId); stage.classList.add("used"); stage.classList.remove("reveal-gold"); setRect(start, start); });
+    stage.addEventListener("pointermove", (e) => { if (start) setRect(start, pt(e)); });
+    stage.addEventListener("pointerup", (e) => {
+      if (!start) return;
+      const box = setRect(start, pt(e)); start = null;
+      if (box.w < 6 || box.h < 6) return;
+      score(box);
+    });
+    $("[data-reset]").addEventListener("click", () => { setRect({ x: 0, y: 0 }, { x: 0, y: 0 }); stage.classList.remove("reveal-gold", "used"); ring.style.setProperty("--p", 0); iouEl.textContent = "–"; verdict.textContent = "Your turn"; tip.textContent = "Tight boxes touch the object's outermost pixels and nothing more."; });
+    $("[data-reveal]").addEventListener("click", () => stage.classList.toggle("reveal-gold"));
+  }
+
   /* ---------- final CTA: email -> prefill quote form ---------- */
   const pilot = $("[data-pilot]");
   pilot && pilot.addEventListener("submit", (e) => {

@@ -9,6 +9,10 @@
   <meta property="og:description" content="Expert-labelled training data with multi-layer QA and Canadian data residency." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://annovium.com/" />
+  <meta property="og:image" content="https://annovium.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#07090a" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,6 +44,7 @@
       <nav class="nav__links" aria-label="Main">
         <a href="#services">Services</a>
         <a href="#process">How it works</a>
+        <a href="#try">Try it</a>
         <a href="#quality">Quality &amp; security</a>
         <a href="#about">About</a>
         <a href="#careers">Careers</a>
@@ -314,6 +319,52 @@
       </div>
     </section>
 
+    <!-- ============ PLAYGROUND ============ -->
+    <section class="play" id="try">
+      <div class="container play__grid">
+        <div class="play__copy">
+          <p class="eyebrow"><span class="sq"></span>Try it yourself</p>
+          <h2>Draw a box around <span class="serif">the cyclist.</span></h2>
+          <p class="lede">Click and drag on the image. We'll score your box against our gold label the same way our QA does, using intersection over union (IoU).</p>
+          <div class="play__score" aria-live="polite">
+            <div class="ring" style="--p:0"><span data-iou>–</span></div>
+            <div>
+              <b data-verdict>Your turn</b>
+              <p data-tip>Tight boxes touch the object's outermost pixels and nothing more.</p>
+            </div>
+          </div>
+          <div class="play__actions">
+            <button type="button" class="btn btn--ghost btn--sm" data-reset>Try again</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-reveal>Show gold label</button>
+          </div>
+          <p class="play__cta">Scored above 0.85? <a href="#careers" class="link">You might enjoy annotating with us →</a></p>
+        </div>
+        <div class="play__stage card" data-play>
+          <svg viewBox="0 0 800 450" class="play__svg" role="img" aria-label="Street scene with a cyclist. Drag to draw a bounding box.">
+            <defs>
+              <linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13201b"/><stop offset="1" stop-color="#0a0e0d"/></linearGradient>
+            </defs>
+            <rect width="800" height="450" fill="url(#psky)"/>
+            <g fill="#141c19" stroke="#1e2925"><rect x="30" y="80" width="120" height="250"/><rect x="160" y="140" width="90" height="190"/><rect x="600" y="60" width="150" height="270"/></g>
+            <g fill="#1b2622"><rect x="48" y="110" width="18" height="24"/><rect x="88" y="110" width="18" height="24"/><rect x="48" y="160" width="18" height="24"/><rect x="628" y="100" width="22" height="28"/><rect x="680" y="100" width="22" height="28"/><rect x="628" y="160" width="22" height="28"/></g>
+            <path d="M0 330 L800 320 L800 450 L0 450Z" fill="#111816"/>
+            <path d="M0 395 L800 385" stroke="#2a3430" stroke-dasharray="26 18" stroke-width="4"/>
+            <!-- cyclist (gold box ~ x 392-508, y 196-372) -->
+            <g class="cyclist" fill="none" stroke="#56746a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="420" cy="338" r="30"/><circle cx="480" cy="338" r="30"/>
+              <path d="M420 338 L446 290 L480 338 M446 290 L470 290 L480 338 M446 290 L440 276 M466 282 L476 274"/>
+              <path d="M452 262 L446 290 M452 262 L470 290" stroke="#6b8c80"/>
+              <path d="M452 262 L462 232 L476 252 L478 276" stroke="#6b8c80"/>
+              <circle cx="466" cy="214" r="13" fill="#6b8c80" stroke="none"/>
+            </g>
+            <rect class="gold" x="392" y="199" width="118" height="171" />
+            <rect class="user" x="0" y="0" width="0" height="0" />
+          </svg>
+          <span class="play__hint">drag to label</span>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PROCESS ============ -->
     <section class="process" id="process">
       <div class="container">
@@ -385,12 +436,12 @@
               <h3>Your data stays in Canada.</h3>
               <p class="ph">Storage, processing and annotator access all happen on Canadian infrastructure. Nothing is sent offshore, and your data never trains anyone else's model.</p>
             </div>
-            <div class="card sec__item"><span class="sec__ic">§</span><h4>PIPEDA-aligned</h4><p class="ph">Handling designed around Canada's federal privacy law, with BC PIPA covered for provincial data.</p></div>
-            <div class="card sec__item"><span class="sec__ic">✍</span><h4>NDAs, signed first</h4><p class="ph">Mutual NDA before kickoff; every annotator signs individual confidentiality agreements.</p></div>
-            <div class="card sec__item"><span class="sec__ic">⌘</span><h4>Encrypted end to end</h4><p class="ph">AES-256 at rest, TLS 1.3 in transit, and access restricted by role and project.</p></div>
-            <div class="card sec__item"><span class="sec__ic">◎</span><h4>Audit trail</h4><p class="ph">Every view, edit and export is logged and available to you on request.</p></div>
-            <div class="card sec__item"><span class="sec__ic">⌫</span><h4>Deleted on your schedule</h4><p class="ph">Secure deletion at project end, with a written certificate of destruction.</p></div>
-            <div class="card sec__item"><span class="sec__ic">◇</span><h4>SOC 2 <span class="ph-note ph">roadmap</span></h4><p class="ph">Controls mapped to SOC 2 Type II. Placeholder: update with your real status.</p></div>
+            <div class="card sec__item"><span class="sec__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h4>PIPEDA-aligned</h4><p class="ph">Handling designed around Canada's federal privacy law, with BC PIPA covered for provincial data.</p></div>
+            <div class="card sec__item"><span class="sec__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h4>NDAs, signed first</h4><p class="ph">Mutual NDA before kickoff; every annotator signs individual confidentiality agreements.</p></div>
+            <div class="card sec__item"><span class="sec__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h4>Encrypted end to end</h4><p class="ph">AES-256 at rest, TLS 1.3 in transit, and access restricted by role and project.</p></div>
+            <div class="card sec__item"><span class="sec__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/></svg></span><h4>Audit trail</h4><p class="ph">Every view, edit and export is logged and available to you on request.</p></div>
+            <div class="card sec__item"><span class="sec__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><h4>Deleted on your schedule</h4><p class="ph">Secure deletion at project end, with a written certificate of destruction.</p></div>
+            <div class="card sec__item"><span class="sec__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></svg></span><h4>SOC 2 <span class="ph-note ph">roadmap</span></h4><p class="ph">Controls mapped to SOC 2 Type II. Placeholder: update with your real status.</p></div>
           </div>
         </div>
 

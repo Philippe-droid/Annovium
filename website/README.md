@@ -28,6 +28,7 @@ Every placeholder element has `class="ph"`. Open the site with **`?ph=1`** (or p
 | Testimonial | `.testimonial` |
 | Name story, company story, founded year, HQ, team size | `#about` |
 | Team names, roles, bios | `.team` (`data-i` = initials; swap for `<img>` headshots) |
+| Social share image (`assets/og.png`, 1200×630) | Regenerate if the headline changes |
 | Booking link | `#book` → `href="https://cal.com/"` |
 | Form backend | `form.quote[data-endpoint]` (Formspree, Basin, etc.). Empty = opens a pre-filled email to hello@annovium.app |
 | Annotator pay range + apply link | `#careers` |
