@@ -3,12 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Annovium AI | Data Annotation &amp; Machine Intelligence</title>
-  <meta name="description" content="Annovium AI is a Canadian data annotation and machine intelligence company. Expert-labelled text, image, video, audio and RLHF data with multi-layer QA, NDAs and Canadian data residency." />
-  <meta property="og:title" content="Annovium AI | Accurate training data, labelled by experts" />
-  <meta property="og:description" content="Expert-labelled training data with multi-layer QA and Canadian data residency." />
+  <title>Annovium AI | Task Design, Evaluation &amp; Machine Intelligence</title>
+  <meta name="description" content="Annovium AI is a Canadian machine intelligence company. Our engineers and domain specialists design adversarial tasks, agentic coding environments, evaluations and training data that expose where models fail. Based in Canada." />
+  <meta property="og:title" content="Annovium AI | We design the tasks that break models" />
+  <meta property="og:description" content="Adversarial task design, model evaluation and expert training data, built by ML engineers and domain experts in Canada." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://annovium.com/" />
+  <meta property="og:image" content="https://annovium.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#07090a" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"Annovium AI","url":"https://annovium.com","email":"hello@annovium.app","address":{"@type":"PostalAddress","addressRegion":"BC","addressCountry":"CA"},"description":"Data annotation and machine intelligence for AI teams: expert-labelled text, image, video, audio and RLHF data."}
+  {"@context":"https://schema.org","@type":"Organization","name":"Annovium AI","url":"https://annovium.com","email":"hello@annovium.app","address":{"@type":"PostalAddress","addressRegion":"BC","addressCountry":"CA"},"description":"Machine intelligence company: adversarial task design, model evaluation, ML engineering and expert training data."}
   </script>
 </head>
 <body>
@@ -38,8 +42,9 @@
         <span>annovium<em>ai</em></span>
       </a>
       <nav class="nav__links" aria-label="Main">
-        <a href="#services">Services</a>
+        <a href="#services">What we do</a>
         <a href="#process">How it works</a>
+        <a href="#try">Try it</a>
         <a href="#quality">Quality &amp; security</a>
         <a href="#about">About</a>
         <a href="#careers">Careers</a>
@@ -51,8 +56,9 @@
       </div>
     </div>
     <div class="nav__mobile" hidden>
-      <a href="#services">Services</a>
+      <a href="#services">What we do</a>
       <a href="#process">How it works</a>
+      <a href="#try">Try it</a>
       <a href="#quality">Quality &amp; security</a>
       <a href="#about">About</a>
       <a href="#careers">Careers</a>
@@ -68,27 +74,27 @@
       <div class="container hero__inner">
         <a href="#contact" class="pill reveal">
           <span class="pill__dot"></span>
-          <span class="ph">Now booking pilot batches for Q1 · Vancouver, BC</span>
+          <span class="ph">Task design · evaluation · ML engineering · Vancouver, BC</span>
           <span class="pill__arrow">→</span>
         </a>
         <h1 class="hero__title reveal">
-          Accurate training data,<br />
-          <span class="serif">labelled by experts.</span>
+          We design the tasks<br />
+          <span class="serif">that break models.</span>
         </h1>
         <p class="hero__sub reveal ph">
-          Text, image, video, audio and LLM evaluation data, labelled by trained specialists,
-          checked through three layers of QA and kept on Canadian soil.
+          Annovium AI is a machine intelligence company. Our engineers and domain specialists build adversarial tasks,
+          agentic coding environments and evaluations that show exactly where your model fails, then make the data to fix it.
         </p>
         <div class="hero__ctas reveal">
           <a href="#book" class="btn btn--primary btn--lg magnetic" data-book>
             Book a call <span class="btn__arrow">→</span>
           </a>
-          <a href="#contact" class="btn btn--ghost btn--lg">Get a quote in 24h</a>
+          <a href="#contact" class="btn btn--ghost btn--lg">Get a free pilot</a>
         </div>
         <ul class="hero__trust reveal">
-          <li><span class="tick">✓</span> Free pilot batch</li>
+          <li><span class="tick">✓</span> Free pilot task set</li>
           <li><span class="tick">✓</span> NDA before kickoff</li>
-          <li><span class="tick">✓</span> PIPEDA-aligned</li>
+          <li><span class="tick">✓</span> Canadian data residency</li>
         </ul>
 
         <!-- Live annotation console -->
@@ -96,16 +102,30 @@
           <div class="console__bar">
             <span class="dots"><i></i><i></i><i></i></span>
             <div class="console__tabs" role="tablist">
-              <button role="tab" class="is-active" data-tab="0">Image</button>
-              <button role="tab" data-tab="1">Text</button>
-              <button role="tab" data-tab="2">Audio</button>
-              <button role="tab" data-tab="3">RLHF</button>
+              <button role="tab" class="is-active" data-tab="0">Task</button>
+              <button role="tab" data-tab="1">Image</button>
+              <button role="tab" data-tab="2">Text</button>
+              <button role="tab" data-tab="3">Audio</button>
+              <button role="tab" data-tab="4">RLHF</button>
             </div>
             <span class="console__status"><span class="live"></span> QA pass <b data-qa>0</b>/3</span>
           </div>
           <div class="console__body">
-            <!-- Image -->
+            <!-- Task design -->
             <div class="pane is-active" data-pane="0">
+              <div class="task">
+                <div class="chip-row"><span class="tag">task · FIN-0417</span><span class="tag">difficulty: <b>adversarial</b></span><span class="tag">domain: <b>finance</b></span><span class="tag">author: <b>CPA + ML eng</b></span></div>
+                <p class="task__prompt">A client bought 300 shares at $41.20 and sells 120 at $55.10 inside their TFSA. How much capital gains tax do they owe? Show your work.</p>
+                <div class="task__runs">
+                  <div class="run"><span>Model A</span><em>“$333.60 owed”</em><b class="x">✗ fail</b></div>
+                  <div class="run"><span>Model B</span><em>“$166.80 owed”</em><b class="x">✗ fail</b></div>
+                  <div class="run"><span>Model C</span><em>“$0, gains in a TFSA are tax-free”</em><b class="ok">✓ pass</b></div>
+                </div>
+                <div class="task__foot"><span class="task__trap">Trap: the account type, not the arithmetic.</span><div class="labels__meta"><span>Break rate</span><b>2 / 3 models</b></div></div>
+              </div>
+            </div>
+            <!-- Image -->
+            <div class="pane" data-pane="1">
               <svg class="scene" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-label="Animated example of bounding boxes and segmentation">
                 <defs>
                   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1714"/><stop offset="1" stop-color="#0a0d0c"/></linearGradient>
@@ -141,7 +161,7 @@
               </aside>
             </div>
             <!-- Text -->
-            <div class="pane" data-pane="1">
+            <div class="pane" data-pane="2">
               <div class="ner">
                 <p class="ner__text">
                   <mark data-l="ORG">Northwind Health</mark> confirmed that <mark data-l="PERSON">Dr. Amara Singh</mark> will lead the
@@ -155,7 +175,7 @@
               </div>
             </div>
             <!-- Audio -->
-            <div class="pane" data-pane="2">
+            <div class="pane" data-pane="3">
               <div class="audio">
                 <div class="wave" data-wave></div>
                 <div class="audio__segs">
@@ -170,7 +190,7 @@
               </div>
             </div>
             <!-- RLHF -->
-            <div class="pane" data-pane="3">
+            <div class="pane" data-pane="4">
               <div class="rlhf">
                 <p class="rlhf__prompt"><span class="tag">prompt</span> Explain PIPEDA to a startup founder in two sentences.</p>
                 <div class="rlhf__grid">
@@ -188,7 +208,7 @@
     <!-- ============ PROOF ============ -->
     <section class="proof">
       <div class="container">
-        <p class="eyebrow center">Trusted by AI teams at <span class="ph-note ph">placeholder logos</span></p>
+        <p class="eyebrow center">Trusted by ML teams at <span class="ph-note ph">placeholder logos</span></p>
         <div class="marquee ph" aria-label="Client logos (placeholder)">
           <div class="marquee__track">
             <span class="wm">◆ Northwind Labs</span><span class="wm wm--serif">Helio&amp;Co</span><span class="wm">▲ VECTORLINE</span><span class="wm wm--mono">quanta.ai</span><span class="wm">● Cedar Robotics</span><span class="wm wm--serif">Mapleworks</span><span class="wm">■ ORBITAL</span><span class="wm wm--mono">lumen/med</span>
@@ -196,9 +216,9 @@
           </div>
         </div>
         <div class="stats">
-          <div class="stat reveal"><b class="ph"><span data-count="99.2" data-dec="1">0</span>%</b><span>Label accuracy on audited batches</span></div>
-          <div class="stat reveal"><b class="ph"><span data-count="48">0</span>h</b><span>Pilot batch turnaround</span></div>
-          <div class="stat reveal"><b class="ph"><span data-count="3">0</span>-layer</b><span>QA on every deliverable</span></div>
+          <div class="stat reveal"><b class="ph"><span data-count="1200">0</span>+</b><span>Adversarial tasks designed</span></div>
+          <div class="stat reveal"><b class="ph"><span data-count="68">0</span>%</b><span>Average frontier-model break rate</span></div>
+          <div class="stat reveal"><b class="ph"><span data-count="99.2" data-dec="1">0</span>%</b><span>Accuracy on audited deliverables</span></div>
           <div class="stat reveal"><b class="ph"><span data-count="100">0</span>%</b><span>Data stored in Canada</span></div>
         </div>
       </div>
@@ -209,7 +229,7 @@
       <div class="container">
         <p class="eyebrow center"><span class="sq"></span>The problem</p>
         <p class="statement__text" data-words>
-          Bad labels are the most expensive bug in machine learning. They hide in your training set, quietly cap your model's accuracy, and cost weeks to find. We fix that at the source.
+          Benchmarks saturate. Models ace the test and still fail on real work. We design the tasks they can't pass yet, and the data that teaches them how.
         </p>
       </div>
     </section>
@@ -218,49 +238,93 @@
     <section class="services" id="services">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow"><span class="num">01</span> Services</p>
-          <h2>Every data type your <span class="serif">model needs.</span></h2>
-          <p class="lede">One team, one QA standard, four kinds of data. Start with one and add the rest when you're ready.</p>
+          <p class="eyebrow"><span class="num">01</span> What we do</p>
+          <h2>Software and ML, <span class="serif">built around your model.</span></h2>
+          <p class="lede">We start where your model fails. Engineers and domain experts design the tasks, build the tooling and make the data that closes the gap. What we build moves with the field and with each client, so read these as starting points.</p>
         </div>
 
         <div class="svc">
           <nav class="svc__nav" aria-label="Services">
-            <a href="#svc-text" class="is-active"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Text &amp; NLP</a>
-            <a href="#svc-vision"><svg viewBox="0 0 24 24"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>Image &amp; video</a>
-            <a href="#svc-audio"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg>Audio &amp; speech</a>
-            <a href="#svc-rlhf"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/><circle cx="12" cy="12" r="10"/></svg>RLHF &amp; LLM eval</a>
+            <a href="#svc-tasks" class="is-active"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"/></svg>Task design &amp; evals</a>
+            <a href="#svc-eng"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg>ML engineering</a>
+            <a href="#svc-rlhf"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/><circle cx="12" cy="12" r="10"/></svg>RLHF &amp; expert data</a>
+            <a href="#svc-annot"><svg viewBox="0 0 24 24"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>Multimodal annotation</a>
           </nav>
 
           <div class="svc__panels">
-            <article class="svc__panel card" id="svc-text">
+            <article class="svc__panel card" id="svc-tasks">
               <div class="svc__copy">
-                <span class="badge">Text / NLP</span>
-                <h3>Language data with context, not just keywords.</h3>
-                <p class="ph">Entity recognition, classification, sentiment, intent and summarisation quality, labelled by annotators who read for meaning. Multilingual, with English and French as standard.</p>
+                <span class="badge">Task design &amp; evaluation</span>
+                <h3>Tasks designed to find the cracks.</h3>
+                <p class="ph">We don't just label what you send us. Our engineers write original, adversarial tasks that target your model's blind spots: real software problems in real codebases, packaged with a reproducible environment, tests and rubrics, plus a record of which models fail and why.</p>
                 <ul class="checks">
-                  <li>Named entity recognition &amp; relation extraction</li>
-                  <li>Classification, sentiment &amp; intent</li>
-                  <li>PII detection &amp; redaction</li>
-                  <li>Search relevance &amp; ranking</li>
+                  <li>Agentic coding tasks in real, multi-file codebases</li>
+                  <li>Containerized environments, hidden tests &amp; rubrics</li>
+                  <li>Agent trajectory review &amp; failure analysis</li>
+                  <li>Adversarial suites, red-teaming &amp; custom benchmarks</li>
                 </ul>
               </div>
-              <div class="svc__demo demo-text" aria-hidden="true">
-                <div class="tok-line"><span class="tok" data-l="ORG">Acme Bank</span> <span class="tok">flagged</span> <span class="tok">a</span> <span class="tok" data-l="MONEY">$4,200</span> <span class="tok">charge</span></div>
-                <div class="tok-line"><span class="tok">from</span> <span class="tok" data-l="LOC">Calgary</span> <span class="tok">on</span> <span class="tok" data-l="DATE">Friday</span><span class="tok">.</span></div>
-                <div class="tok-meta"><span>intent → <b>fraud_report</b></span><span>sentiment → <b>concerned</b></span></div>
+              <div class="svc__demo demo-task" aria-hidden="true">
+                <div class="dt__head"><span class="tag">suite · <b>agentic-coding-v4</b></span><span class="tag">96 tasks · 20+ files each</span></div>
+                <div class="dt__row"><span>Agent A</span><div class="bar"><i style="--v:71%"></i></div><b>71% broke</b></div>
+                <div class="dt__row"><span>Agent B</span><div class="bar"><i style="--v:58%"></i></div><b>58% broke</b></div>
+                <div class="dt__row"><span>Agent C</span><div class="bar"><i style="--v:39%"></i></div><b>39% broke</b></div>
+                <div class="dt__fail"><span class="tag">top failure</span> patch passes the visible tests but breaks a caller three files away</div>
               </div>
             </article>
 
-            <article class="svc__panel card" id="svc-vision">
+            <article class="svc__panel card" id="svc-eng">
               <div class="svc__copy">
-                <span class="badge">Image &amp; video</span>
-                <h3>Pixel-perfect boxes, polygons and tracks.</h3>
-                <p class="ph">Bounding boxes, polygons, semantic and instance segmentation, keypoints and frame-by-frame object tracking for video, measured against gold sets on every batch.</p>
+                <span class="badge">ML engineering</span>
+                <h3>The software behind better models.</h3>
+                <p class="ph">Eval harnesses, data pipelines and fine-tuning support, built by engineers who ship. We plug into your stack so every task and dataset we make is easy to run, score and retrain on.</p>
                 <ul class="checks">
-                  <li>Bounding boxes &amp; polygons</li>
-                  <li>Semantic &amp; instance segmentation</li>
-                  <li>Keypoints &amp; pose</li>
-                  <li>Video object tracking &amp; events</li>
+                  <li>Evaluation harnesses &amp; leaderboards</li>
+                  <li>Data pipelines, tooling &amp; integrations</li>
+                  <li>Fine-tuning &amp; reward-model support</li>
+                  <li>Synthetic data generation with human checks</li>
+                </ul>
+              </div>
+              <div class="svc__demo demo-code" aria-hidden="true">
+<pre><span class="c-p">$</span> annovium eval run --suite fin-adversarial-v3
+<span class="c-ok">✓</span> loaded 1,240 tasks · 4 models
+<span class="c-dim">▸</span> model-a  <span class="c-bar">████████░░</span>  61.2%
+<span class="c-dim">▸</span> model-b  <span class="c-bar">██████░░░░</span>  48.9%
+<span class="c-dim">▸</span> model-c  <span class="c-bar">█████████░</span>  83.4%
+<span class="c-ok">✓</span> failures clustered → 7 themes
+<span class="c-ok">✓</span> report → reports/fin-v3.html<span class="caret"></span></pre>
+              </div>
+            </article>
+
+            <article class="svc__panel card" id="svc-rlhf">
+              <div class="svc__copy">
+                <span class="badge">RLHF &amp; expert data</span>
+                <h3>Human judgment your model can learn from.</h3>
+                <p class="ph">Preference ranking, rubric scoring and expert-written demonstrations from specialists in law, medicine, finance and code, with a rationale behind every call.</p>
+                <ul class="checks">
+                  <li>Pairwise preference &amp; ranking</li>
+                  <li>Rubric-based response scoring</li>
+                  <li>Expert demonstrations (SFT data)</li>
+                  <li>Reasoning traces, agent trajectories &amp; step-level feedback</li>
+                </ul>
+              </div>
+              <div class="svc__demo demo-rlhf" aria-hidden="true">
+                <div class="rank"><span>1</span><p>Cites the statute and gives a clear next step.</p><b>A</b></div>
+                <div class="rank"><span>2</span><p>Correct, but misses the deadline exception.</p><b>C</b></div>
+                <div class="rank"><span>3</span><p>Confident, but the fact in line 2 is wrong.</p><b>B</b></div>
+              </div>
+            </article>
+
+            <article class="svc__panel card" id="svc-annot">
+              <div class="svc__copy">
+                <span class="badge">Multimodal annotation</span>
+                <h3>Precise labels across every data type.</h3>
+                <p class="ph">When you need high-quality labels at scale, the same experts and three-layer QA apply: text, image, video and audio, measured against gold sets on every batch.</p>
+                <ul class="checks">
+                  <li>Text: entities, classification, PII redaction</li>
+                  <li>Image &amp; video: boxes, segmentation, tracking</li>
+                  <li>Audio: transcription &amp; speaker diarization</li>
+                  <li>English, French &amp; bilingual data</li>
                 </ul>
               </div>
               <div class="svc__demo demo-vision" aria-hidden="true">
@@ -271,45 +335,53 @@
                 <div class="vframes"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
               </div>
             </article>
-
-            <article class="svc__panel card" id="svc-audio">
-              <div class="svc__copy">
-                <span class="badge">Audio &amp; speech</span>
-                <h3>Every word, every speaker, every pause.</h3>
-                <p class="ph">Verbatim transcription, speaker diarization, timestamps, sound-event tagging and emotion labels. Canadian English and French accents handled by native speakers.</p>
-                <ul class="checks">
-                  <li>Transcription (verbatim &amp; clean)</li>
-                  <li>Speaker diarization &amp; timestamps</li>
-                  <li>Sound event &amp; emotion tagging</li>
-                  <li>Call-centre &amp; voice-assistant data</li>
-                </ul>
-              </div>
-              <div class="svc__demo demo-audio" aria-hidden="true">
-                <div class="wave wave--sm" data-wave></div>
-                <div class="playhead"></div>
-                <div class="audio__segs"><span style="--l:2%;--w:40%" class="s1">SPK_1 · calm</span><span style="--l:46%;--w:50%" class="s2">SPK_2 · frustrated</span></div>
-              </div>
-            </article>
-
-            <article class="svc__panel card" id="svc-rlhf">
-              <div class="svc__copy">
-                <span class="badge">RLHF &amp; LLM evaluation</span>
-                <h3>Human judgment your model can learn from.</h3>
-                <p class="ph">Preference ranking, rubric scoring, red-teaming and expert-written demonstrations from domain specialists in law, medicine, finance and code, with a rationale behind every call.</p>
-                <ul class="checks">
-                  <li>Pairwise preference &amp; ranking</li>
-                  <li>Rubric-based response scoring</li>
-                  <li>Red-teaming &amp; safety evaluation</li>
-                  <li>Expert demonstrations (SFT data)</li>
-                </ul>
-              </div>
-              <div class="svc__demo demo-rlhf" aria-hidden="true">
-                <div class="rank"><span>1</span><p>Cites the statute and gives a clear next step.</p><b>A</b></div>
-                <div class="rank"><span>2</span><p>Correct, but misses the deadline exception.</p><b>C</b></div>
-                <div class="rank"><span>3</span><p>Confident, but the fact in line 2 is wrong.</p><b>B</b></div>
-              </div>
-            </article>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLAYGROUND ============ -->
+    <section class="play" id="try">
+      <div class="container play__grid">
+        <div class="play__copy">
+          <p class="eyebrow"><span class="sq"></span>Try it yourself</p>
+          <h2>Draw a box around <span class="serif">the cyclist.</span></h2>
+          <p class="lede">Click and drag on the image. We'll score your box against our gold label the same way our QA does, using intersection over union (IoU).</p>
+          <div class="play__score" aria-live="polite">
+            <div class="ring" style="--p:0"><span data-iou>–</span></div>
+            <div>
+              <b data-verdict>Your turn</b>
+              <p data-tip>Tight boxes touch the object's outermost pixels and nothing more.</p>
+            </div>
+          </div>
+          <div class="play__actions">
+            <button type="button" class="btn btn--ghost btn--sm" data-reset>Try again</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-reveal>Show gold label</button>
+          </div>
+          <p class="play__cta">Scored above 0.85? <a href="#careers" class="link">You might enjoy working with us →</a></p>
+        </div>
+        <div class="play__stage card" data-play>
+          <svg viewBox="0 0 800 450" class="play__svg" role="img" aria-label="Street scene with a cyclist. Drag to draw a bounding box.">
+            <defs>
+              <linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13201b"/><stop offset="1" stop-color="#0a0e0d"/></linearGradient>
+            </defs>
+            <rect width="800" height="450" fill="url(#psky)"/>
+            <g fill="#141c19" stroke="#1e2925"><rect x="30" y="80" width="120" height="250"/><rect x="160" y="140" width="90" height="190"/><rect x="600" y="60" width="150" height="270"/></g>
+            <g fill="#1b2622"><rect x="48" y="110" width="18" height="24"/><rect x="88" y="110" width="18" height="24"/><rect x="48" y="160" width="18" height="24"/><rect x="628" y="100" width="22" height="28"/><rect x="680" y="100" width="22" height="28"/><rect x="628" y="160" width="22" height="28"/></g>
+            <path d="M0 330 L800 320 L800 450 L0 450Z" fill="#111816"/>
+            <path d="M0 395 L800 385" stroke="#2a3430" stroke-dasharray="26 18" stroke-width="4"/>
+            <!-- cyclist (gold box ~ x 392-508, y 196-372) -->
+            <g class="cyclist" fill="none" stroke="#56746a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="420" cy="338" r="30"/><circle cx="480" cy="338" r="30"/>
+              <path d="M420 338 L446 290 L480 338 M446 290 L470 290 L480 338 M446 290 L440 276 M466 282 L476 274"/>
+              <path d="M452 262 L446 290 M452 262 L470 290" stroke="#6b8c80"/>
+              <path d="M452 262 L462 232 L476 252 L478 276" stroke="#6b8c80"/>
+              <circle cx="466" cy="214" r="13" fill="#6b8c80" stroke="none"/>
+            </g>
+            <rect class="gold" x="392" y="199" width="118" height="171" />
+            <rect class="user" x="0" y="0" width="0" height="0" />
+          </svg>
+          <span class="play__hint">drag to label</span>
         </div>
       </div>
     </section>
@@ -319,29 +391,29 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow"><span class="num">02</span> How it works</p>
-          <h2>From first call to clean data <span class="serif">in four steps.</span></h2>
-          <p class="lede">You see our quality on your own data before you commit to a single dollar of volume.</p>
+          <h2>From first call to a stronger model <span class="serif">in four steps.</span></h2>
+          <p class="lede">You see where your model breaks, on your own use case, before you commit to a single dollar of volume.</p>
         </div>
         <ol class="steps" data-steps>
           <li class="step card reveal">
             <span class="step__n">01</span><span class="step__time ph">Day 1–2</span>
             <h3>Scope</h3>
-            <p class="ph">A 30-minute call to define your label schema, edge cases, accuracy target and deadline. We write the guidelines; you approve them.</p>
+            <p class="ph">A 30-minute call on your model, your use case and where you suspect it's weak. We agree on targets, formats and a deadline.</p>
           </li>
           <li class="step card reveal">
             <span class="step__n">02</span><span class="step__time ph">Day 3–5</span>
-            <h3>Pilot batch</h3>
-            <p class="ph">We label a free sample of your data so you can measure our quality against your own benchmark before you scale.</p>
+            <h3>Design &amp; pilot</h3>
+            <p class="ph">Engineers and domain experts write a free pilot set of tasks aimed at your model's blind spots, with rubrics and gold answers.</p>
           </li>
           <li class="step card reveal">
             <span class="step__n">03</span><span class="step__time ph">Ongoing</span>
-            <h3>QA</h3>
-            <p class="ph">Every item passes peer review, expert audit and gold-set checks. Disagreements are resolved by a lead, never averaged away.</p>
+            <h3>Stress-test &amp; QA</h3>
+            <p class="ph">Every task is run against frontier models and reviewed in three layers, so only tasks that are both hard and correct survive.</p>
           </li>
           <li class="step card reveal">
             <span class="step__n">04</span><span class="step__time ph">Weekly</span>
             <h3>Delivery</h3>
-            <p class="ph">Clean files in your format (JSON, COCO, YOLO, CSV and more) with a QA report showing accuracy, agreement and fixes.</p>
+            <p class="ph">Tasks, training data and an eval harness in your format, plus a failure report showing what broke, why, and what data fixes it.</p>
           </li>
         </ol>
         <div class="steps__line" aria-hidden="true"><span></span></div>
@@ -370,8 +442,8 @@
             </div>
             <div class="targets">
               <h4>Accuracy targets <span class="ph-note ph">placeholder</span></h4>
-              <div class="target"><span>Image &amp; video</span><div class="bar"><i style="--v:98.5%"></i></div><b class="ph">98.5%+</b></div>
-              <div class="target"><span>Text / NLP</span><div class="bar"><i style="--v:99%"></i></div><b class="ph">99%+</b></div>
+              <div class="target"><span>Task correctness</span><div class="bar"><i style="--v:99.5%"></i></div><b class="ph">99.5%+</b></div>
+              <div class="target"><span>Labels (text, image)</span><div class="bar"><i style="--v:99%"></i></div><b class="ph">99%+</b></div>
               <div class="target"><span>Audio transcription</span><div class="bar"><i style="--v:98%"></i></div><b class="ph">98%+ WER-adj.</b></div>
               <div class="target"><span>RLHF agreement</span><div class="bar"><i style="--v:92%"></i></div><b class="ph">κ ≥ 0.85</b></div>
             </div>
@@ -385,22 +457,23 @@
               <h3>Your data stays in Canada.</h3>
               <p class="ph">Storage, processing and annotator access all happen on Canadian infrastructure. Nothing is sent offshore, and your data never trains anyone else's model.</p>
             </div>
-            <div class="card sec__item"><span class="sec__ic">§</span><h4>PIPEDA-aligned</h4><p class="ph">Handling designed around Canada's federal privacy law, with BC PIPA covered for provincial data.</p></div>
-            <div class="card sec__item"><span class="sec__ic">✍</span><h4>NDAs, signed first</h4><p class="ph">Mutual NDA before kickoff; every annotator signs individual confidentiality agreements.</p></div>
-            <div class="card sec__item"><span class="sec__ic">⌘</span><h4>Encrypted end to end</h4><p class="ph">AES-256 at rest, TLS 1.3 in transit, and access restricted by role and project.</p></div>
-            <div class="card sec__item"><span class="sec__ic">◎</span><h4>Audit trail</h4><p class="ph">Every view, edit and export is logged and available to you on request.</p></div>
-            <div class="card sec__item"><span class="sec__ic">⌫</span><h4>Deleted on your schedule</h4><p class="ph">Secure deletion at project end, with a written certificate of destruction.</p></div>
-            <div class="card sec__item"><span class="sec__ic">◇</span><h4>SOC 2 <span class="ph-note ph">roadmap</span></h4><p class="ph">Controls mapped to SOC 2 Type II. Placeholder: update with your real status.</p></div>
+            <div class="card sec__item"><span class="sec__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h4>PIPEDA-aligned</h4><p class="ph">Handling designed around Canada's federal privacy law, with BC PIPA covered for provincial data.</p></div>
+            <div class="card sec__item"><span class="sec__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h4>NDAs, signed first</h4><p class="ph">Mutual NDA before kickoff; every annotator signs individual confidentiality agreements.</p></div>
+            <div class="card sec__item"><span class="sec__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h4>Encrypted end to end</h4><p class="ph">AES-256 at rest, TLS 1.3 in transit, and access restricted by role and project.</p></div>
+            <div class="card sec__item"><span class="sec__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/></svg></span><h4>Audit trail</h4><p class="ph">Every view, edit and export is logged and available to you on request.</p></div>
+            <div class="card sec__item"><span class="sec__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><h4>Deleted on your schedule</h4><p class="ph">Secure deletion at project end, with a written certificate of destruction.</p></div>
+            <div class="card sec__item"><span class="sec__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></svg></span><h4>SOC 2 <span class="ph-note ph">roadmap</span></h4><p class="ph">Controls mapped to SOC 2 Type II. Placeholder: update with your real status.</p></div>
           </div>
         </div>
 
         <div class="compare card reveal">
-          <div class="compare__row compare__head"><span></span><span>Crowd platforms</span><span class="us">Annovium AI</span></div>
-          <div class="compare__row"><span>Who labels your data</span><span>Anonymous gig workers</span><span class="us">Vetted, trained specialists</span></div>
-          <div class="compare__row"><span>Quality control</span><span>Majority vote</span><span class="us">3-layer review + gold sets</span></div>
+          <div class="compare__row compare__head"><span></span><span>Labelling vendors</span><span class="us">Annovium AI</span></div>
+          <div class="compare__row"><span>Who does the work</span><span>Crowd labellers</span><span class="us">ML engineers + domain experts</span></div>
+          <div class="compare__row"><span>What you get</span><span>Labels on your data</span><span class="us">Tasks, evals &amp; data that move metrics</span></div>
+          <div class="compare__row"><span>Quality control</span><span>Majority vote</span><span class="us">3-layer review + model stress-tests</span></div>
           <div class="compare__row"><span>Where data lives</span><span>Often offshore</span><span class="us">Canada only</span></div>
           <div class="compare__row"><span>Confidentiality</span><span>Click-through terms</span><span class="us">Signed NDAs, per person</span></div>
-          <div class="compare__row"><span>Point of contact</span><span>Support ticket</span><span class="us">A named project lead</span></div>
+          <div class="compare__row"><span>Point of contact</span><span>Support ticket</span><span class="us">An engineer on your project</span></div>
         </div>
       </div>
     </section>
@@ -409,7 +482,7 @@
     <section class="quote-sec">
       <div class="container">
         <figure class="testimonial ph">
-          <blockquote>“Annovium's pilot batch beat our in-house labels on the first try. We moved our whole segmentation pipeline over within a month.”</blockquote>
+          <blockquote>“Annovium's pilot set broke our model in ways our own evals never caught. Two fine-tuning rounds later, those failures were gone.”</blockquote>
           <figcaption><span class="avatar">JL</span><span><b>Jordan Lee</b> · Head of ML, Northwind Labs <em>(placeholder)</em></span></figcaption>
         </figure>
       </div>
@@ -420,7 +493,7 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow"><span class="num">04</span> About</p>
-          <h2>A small team with a <span class="serif">big obsession</span> for getting it right.</h2>
+          <h2>Engineers and experts with a <span class="serif">knack for breaking things.</span></h2>
         </div>
         <div class="about__grid">
           <div class="card name-story">
@@ -431,20 +504,20 @@
             <p class="ph">From <em>annotation</em>, the craft we practise, and the Latin <em>novum</em>, “something new.” The <em>-ium</em> is borrowed from the periodic table: we think good data is a basic building block of every model, like an element. Placeholder story: swap in your own.</p>
           </div>
           <div class="card about__story">
-            <p class="eyebrow">Data annotation &amp; machine intelligence</p>
-            <p class="ph">Annovium AI was founded in British Columbia by people who spent years cleaning up other vendors' labels. We built the company we wished we could hire: expert annotators, real quality control and data that never leaves Canada.</p>
+            <p class="eyebrow">Machine intelligence, made in Canada</p>
+            <p class="ph">Annovium AI was founded in British Columbia by engineers and domain experts who were tired of benchmarks that models had already memorised. We build the hard, original tasks that show where models really stand, and the data that moves them forward, all without data leaving Canada.</p>
             <div class="about__facts">
               <div><b class="ph">2026</b><span>Founded</span></div>
               <div><b class="ph">BC, Canada</b><span>Headquarters</span></div>
-              <div><b class="ph">40+</b><span>Specialist annotators</span></div>
+              <div><b class="ph">40+</b><span>Engineers &amp; experts</span></div>
             </div>
           </div>
         </div>
         <div class="team">
           <article class="member card reveal"><div class="member__av" data-i="FN"></div><h4 class="ph">Founder Name</h4><span class="ph">Co-founder &amp; CEO</span><p class="ph">Placeholder bio: background in operations and growing service businesses.</p></article>
-          <article class="member card reveal"><div class="member__av" data-i="CN"></div><h4 class="ph">Co-founder Name</h4><span class="ph">Co-founder &amp; CTO</span><p class="ph">Placeholder bio: builds the tooling and secure infrastructure behind every project.</p></article>
+          <article class="member card reveal"><div class="member__av" data-i="CN"></div><h4 class="ph">Co-founder Name</h4><span class="ph">Co-founder · Lead software &amp; ML engineer</span><p class="ph">Placeholder bio: designs the task suites and builds the eval tooling and infrastructure behind every project.</p></article>
           <article class="member card reveal"><div class="member__av" data-i="QA"></div><h4 class="ph">Your QA Lead</h4><span class="ph">Head of Quality</span><p class="ph">Placeholder bio: owns the guidelines, gold sets and audit process.</p></article>
-          <article class="member card reveal member--hire"><div class="member__av" data-i="+"></div><h4>You?</h4><span>We're hiring annotators</span><p><a href="#careers" class="link">See open roles →</a></p></article>
+          <article class="member card reveal member--hire"><div class="member__av" data-i="+"></div><h4>You?</h4><span>We're hiring experts</span><p><a href="#careers" class="link">See open roles →</a></p></article>
         </div>
       </div>
     </section>
@@ -454,8 +527,8 @@
       <div class="container contact__grid">
         <div class="contact__intro">
           <p class="eyebrow"><span class="num">05</span> Get a quote</p>
-          <h2>Tell us about your data. <span class="serif">Get a quote in 24 hours.</span></h2>
-          <p class="lede">Three quick questions and we'll come back with pricing, a timeline and a free pilot plan.</p>
+          <h2>Tell us about your model. <span class="serif">Get a plan in 24 hours.</span></h2>
+          <p class="lede">Three quick questions and we'll come back with pricing, a timeline and a free pilot task set.</p>
           <div class="summary card" aria-live="polite">
             <p class="eyebrow">Your project</p>
             <dl>
@@ -478,20 +551,22 @@
         <!-- PLACEHOLDER: set data-endpoint to your form backend (Formspree, Basin, etc.). Empty = opens an email to hello@annovium.app -->
         <form class="quote card" data-endpoint="" novalidate>
           <fieldset>
-            <legend><span class="q-n">1</span> What kind of data?</legend>
+            <legend><span class="q-n">1</span> What do you need?</legend>
             <div class="chips" data-group="type">
-              <label><input type="checkbox" name="type" value="Text / NLP" /><span>Text / NLP</span></label>
-              <label><input type="checkbox" name="type" value="Image" /><span>Image</span></label>
-              <label><input type="checkbox" name="type" value="Video" /><span>Video</span></label>
-              <label><input type="checkbox" name="type" value="Audio" /><span>Audio</span></label>
-              <label><input type="checkbox" name="type" value="RLHF / LLM eval" /><span>RLHF / LLM eval</span></label>
+              <label><input type="checkbox" name="type" value="Task design / evals" /><span>Task design / evals</span></label>
+              <label><input type="checkbox" name="type" value="Red-teaming" /><span>Red-teaming</span></label>
+              <label><input type="checkbox" name="type" value="ML engineering" /><span>ML engineering</span></label>
+              <label><input type="checkbox" name="type" value="RLHF / expert data" /><span>RLHF / expert data</span></label>
+              <label><input type="checkbox" name="type" value="Text annotation" /><span>Text</span></label>
+              <label><input type="checkbox" name="type" value="Image / video annotation" /><span>Image / video</span></label>
+              <label><input type="checkbox" name="type" value="Audio annotation" /><span>Audio</span></label>
               <label><input type="checkbox" name="type" value="Other" /><span>Other</span></label>
             </div>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">2</span> How much?</legend>
+            <legend><span class="q-n">2</span> How many tasks or items?</legend>
             <div class="chips chips--radio" data-group="volume">
-              <label><input type="radio" name="volume" value="Under 1,000 items" /><span>&lt; 1k items</span></label>
+              <label><input type="radio" name="volume" value="Under 1,000 items" /><span>&lt; 1k</span></label>
               <label><input type="radio" name="volume" value="1,000–10,000 items" /><span>1k–10k</span></label>
               <label><input type="radio" name="volume" value="10,000–100,000 items" /><span>10k–100k</span></label>
               <label><input type="radio" name="volume" value="100,000+ items" /><span>100k+</span></label>
@@ -513,10 +588,10 @@
             <label class="field"><span>Work email</span><input name="email" type="email" autocomplete="email" required /></label>
             <label class="field"><span>Company</span><input name="company" autocomplete="organization" /></label>
             <label class="field"><span>Your role</span><input name="role" autocomplete="organization-title" /></label>
-            <label class="field field--full"><span>Anything else? <em>(optional)</em></span><textarea name="details" rows="3" placeholder="Label schema, file formats, languages, accuracy target…"></textarea></label>
+            <label class="field field--full"><span>Anything else? <em>(optional)</em></span><textarea name="details" rows="3" placeholder="Your model, domain, where it struggles, formats, languages…"></textarea></label>
           </div>
           <label class="check"><input type="checkbox" name="nda" value="yes" /><span>Send me your mutual NDA before we share data</span></label>
-          <button type="submit" class="btn btn--primary btn--lg btn--block">Get my quote <span class="btn__arrow">→</span></button>
+          <button type="submit" class="btn btn--primary btn--lg btn--block">Get my plan <span class="btn__arrow">→</span></button>
           <p class="form__note">We reply within one business day. No spam, ever. Or email <a href="mailto:hello@annovium.app" class="link">hello@annovium.app</a>.</p>
           <div class="form__ok" hidden>
             <div class="ok__ic">✓</div>
@@ -535,9 +610,11 @@
           <h2>Questions buyers <span class="serif">usually ask.</span></h2>
         </div>
         <div class="faq__list">
+          <details open><summary>What does “task design” mean?</summary><p class="ph">Instead of only labelling data you already have, we write new, original tasks (questions, scenarios, coding problems in real repositories) that are built to expose where models go wrong. Each task ships with its environment, tests or a rubric, a reference answer and results showing which models fail it.</p></details>
+          <details><summary>Do you have a fixed menu of services?</summary><p class="ph">No. Every engagement is built around your model and your data, and our work keeps shifting as the field moves. If your problem isn't listed here, ask us anyway.</p></details>
           <details><summary>How is pricing calculated?</summary><p class="ph">Per item, per hour or per project depending on the task. You'll get a fixed quote after scoping, and the pilot batch is free.</p></details>
           <details><summary>Can you work inside our own labelling tool?</summary><p class="ph">Yes. We work in Label Studio, CVAT, Labelbox, Encord or your in-house tool, or we provide a secure Canadian-hosted workspace.</p></details>
-          <details><summary>Who are your annotators?</summary><p class="ph">Vetted, trained specialists based in Canada, including domain experts in medicine, law, finance and software for RLHF work.</p></details>
+          <details><summary>Who designs the tasks?</summary><p class="ph">ML engineers paired with vetted domain experts in law, medicine, finance, software and more, all based in Canada, backed by trained annotators for labelling work.</p></details>
           <details><summary>How fast can you start?</summary><p class="ph">Most projects start within a week of the scoping call. Pilot batches usually come back in 48 hours.</p></details>
           <details><summary>What happens to our data afterwards?</summary><p class="ph">It's securely deleted at the end of the project (or on your schedule), and we send you a certificate of destruction.</p></details>
         </div>
@@ -550,18 +627,18 @@
         <div class="careers__card card">
           <div class="careers__copy">
             <p class="eyebrow"><span class="num">06</span> Careers</p>
-            <h2>Join as an <span class="serif">annotator.</span></h2>
-            <p class="ph">Flexible, remote, paid work for detail-obsessed people across Canada. We train you, pay fairly and on time, and give you work that actually shapes how AI behaves.</p>
+            <h2>Help us <span class="serif">break models.</span></h2>
+            <p class="ph">Remote, paid work for engineers, domain experts and detail-obsessed annotators across Canada. Build coding tasks that stump frontier agents, write expert answers and rubrics, or label data. We train you and pay fairly and on time.</p>
             <ul class="perks">
               <li><b class="ph">$22–45/h</b><span>Depending on domain</span></li>
               <li><b>Remote</b><span>Anywhere in Canada</span></li>
               <li><b>Flexible</b><span>Choose your hours</span></li>
             </ul>
             <div class="chip-row domains">
-              <span class="tag">General annotation</span><span class="tag">French / bilingual</span><span class="tag">Medical</span><span class="tag">Legal</span><span class="tag">Finance</span><span class="tag">Software / code</span><span class="tag">STEM</span>
+              <span class="tag">Task writing</span><span class="tag">ML / software</span><span class="tag">General annotation</span><span class="tag">French / bilingual</span><span class="tag">Medical</span><span class="tag">Legal</span><span class="tag">Finance</span><span class="tag">STEM</span>
             </div>
             <!-- PLACEHOLDER: point to your application form -->
-            <a href="mailto:careers@annovium.app?subject=Annotator%20application" class="btn btn--primary btn--lg magnetic ph">Apply to annotate →</a>
+            <a href="mailto:careers@annovium.app?subject=Contributor%20application" class="btn btn--primary btn--lg magnetic ph">Apply to contribute →</a>
           </div>
           <div class="careers__art" aria-hidden="true">
             <div class="floating-tag t1">bbox ✓</div>
@@ -577,8 +654,8 @@
     <!-- ============ FINAL CTA ============ -->
     <section class="final">
       <div class="container">
-        <h2>Ready to see the <span class="serif">difference?</span></h2>
-        <p>Send us 100 items. We'll label them free and show you the QA report.</p>
+        <h2>Where does your model <span class="serif">break?</span></h2>
+        <p>Tell us your use case. We'll design a free pilot task set and show you exactly where it fails.</p>
         <form class="pilot" data-pilot>
           <label class="sr" for="pilot-email">Work email</label>
           <input id="pilot-email" type="email" placeholder="you@company.com" autocomplete="email" required />
@@ -594,10 +671,10 @@
       <div class="footer__top">
         <div>
           <a href="#top" class="logo"><svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 9V2h7M19 2h7v7M26 19v7h-7M9 26H2v-7" stroke="currentColor" stroke-width="3"/><rect x="10" y="10" width="8" height="8" rx="1.5" fill="currentColor"/></svg><span>annovium<em>ai</em></span></a>
-          <p class="footer__tag">Data annotation &amp; machine intelligence. Accurate training data, labelled by experts. Made in British Columbia.</p>
+          <p class="footer__tag">Machine intelligence: task design, evaluation and expert data. Made in British Columbia.</p>
         </div>
         <div class="footer__cols">
-          <div><h5>Services</h5><a href="#svc-text">Text &amp; NLP</a><a href="#svc-vision">Image &amp; video</a><a href="#svc-audio">Audio</a><a href="#svc-rlhf">RLHF &amp; LLM eval</a></div>
+          <div><h5>What we do</h5><a href="#svc-tasks">Task design &amp; evals</a><a href="#svc-eng">ML engineering</a><a href="#svc-rlhf">RLHF &amp; expert data</a><a href="#svc-annot">Multimodal annotation</a></div>
           <div><h5>Company</h5><a href="#about">About</a><a href="#quality">Security</a><a href="#careers">Careers</a><a href="#contact">Contact</a></div>
           <div><h5>Contact</h5><a href="mailto:hello@annovium.app">hello@annovium.app</a><span class="ph">Vancouver, BC, Canada</span></div>
         </div>
