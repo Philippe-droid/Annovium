@@ -146,12 +146,16 @@
       qaTimers.forEach(clearTimeout); qa.textContent = "0";
       [1, 2, 3].forEach((n, i) => qaTimers.push(setTimeout(() => (qa.textContent = n), 900 + i * 1100)));
     };
+    const runs = () => {
+      const rs = $$(".run", panes[0]); rs.forEach((r) => r.classList.remove("on"));
+      rs.forEach((r, i) => setTimeout(() => r.classList.add("on"), 500 + i * 900));
+    };
     const ner = () => {
-      const marks = $$("mark", panes[1]); marks.forEach((m) => m.classList.remove("on"));
+      const marks = $$("mark", panes[2]); marks.forEach((m) => m.classList.remove("on"));
       marks.forEach((m, i) => setTimeout(() => m.classList.add("on"), 300 + i * 420));
     };
     const rl = () => {
-      const a = $('[data-resp="a"]', panes[3]), b = $('[data-resp="b"]', panes[3]);
+      const a = $('[data-resp="a"]', panes[4]), b = $('[data-resp="b"]', panes[4]);
       a.classList.remove("win"); b.classList.remove("lose");
       setTimeout(() => { a.classList.add("win"); b.classList.add("lose"); }, 1600);
     };
@@ -167,8 +171,9 @@
       // restart tab progress bar
       const at = tabs[i]; at.classList.remove("is-active"); at.getBoundingClientRect(); at.classList.add("is-active");
       runQA();
-      if (i === 1) ner();
-      if (i === 3) rl();
+      if (i === 0) runs();
+      if (i === 2) ner();
+      if (i === 4) rl();
     };
     const next = () => show((idx + 1) % tabs.length);
     const start = () => { clearInterval(timer); if (!reduce) timer = setInterval(next, CYCLE); };
@@ -207,7 +212,7 @@
   /* ---------- statement: words light up as you scroll ---------- */
   const st = $("[data-words]");
   if (st) {
-    const hl = ["expensive", "bug", "source."];
+    const hl = ["saturate.", "can't", "yet,"];
     st.innerHTML = st.textContent.trim().split(/\s+/).map((w) => `<span class="w${hl.includes(w) ? " hl" : ""}">${w}</span>`).join(" ");
     const words = $$(".w", st);
     const upd = () => {

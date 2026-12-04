@@ -1,6 +1,6 @@
 # Annovium AI
 
-Annovium AI is a Canadian (British Columbia) **data annotation and machine intelligence** company. We produce expert-labelled training data (text, image, video, audio, RLHF and LLM evaluation) with multi-layer QA and Canadian data residency.
+Annovium AI is a Canadian (British Columbia) **machine intelligence** company. Our ML engineers and domain experts design adversarial tasks that break models, build evaluation tooling, and produce the expert training data (RLHF, demonstrations, multimodal annotation) that fixes what they find. All with multi-layer QA and Canadian data residency.
 
 ## Repository layout
 
