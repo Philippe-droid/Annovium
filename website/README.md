@@ -1,6 +1,6 @@
 # Annovium AI website
 
-Marketing site for **Annovium AI** (annovium.com). Plain static HTML/CSS/JS, no build step. On Vercel, set the project Root Directory to `website`.
+Public website for **Annovium AI** (annovium.com), the data annotation & machine intelligence company, built to win trust and book calls. Plain static HTML/CSS/JS, no build step. On Vercel, set the project Root Directory to `website`.
 
 ```
 index.html        all sections
