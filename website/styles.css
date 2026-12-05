@@ -664,3 +664,34 @@ section { position: relative; }
   .sol .rlhf__verdict { font-size: 11px; }
 }
 .console__note { margin-top: 14px; text-align: center; font: 12px var(--mono); color: var(--ink-3); }
+
+/* ---------- 2026-12-05 (b): plain landing page ---------- */
+.hero--plain { padding: 150px 0 150px; min-height: 86vh; display: flex; align-items: center; }
+.hero--plain .hero__inner { width: 100%; }
+.hero--plain .hero__ctas { margin-top: 40px; }
+.statement { border-top: 1px solid var(--line); }
+.plain { padding: 120px 0; border-top: 1px solid var(--line); }
+.plain--band { background: var(--bg-2); }
+.plain__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 56px 48px; }
+.plain__grid--2 { grid-template-columns: repeat(2, 1fr); }
+.plain__grid--3 { grid-template-columns: repeat(3, 1fr); }
+.plain__grid--4 { grid-template-columns: repeat(4, 1fr); gap: 40px 32px; }
+.plain__item, .plain__steps .step { border-top: 1px solid var(--line-2); padding: 28px 0 0; min-height: 0; display: grid; gap: 12px; align-content: start; background: none; }
+.plain__n { font: 500 13px var(--mono); color: var(--accent); letter-spacing: .04em; }
+.plain__item h3, .plain__steps .step h3 { font-size: 26px; letter-spacing: -0.025em; font-weight: 500; }
+.plain__grid--4 .plain__item h3 { font-size: 20px; }
+.plain__item p, .plain__steps .step p { color: var(--ink-2); font-size: 16px; max-width: 460px; }
+.plain__grid--4 .plain__item p { font-size: 15px; }
+.plain__steps { margin-top: -1px; }
+.plain__steps .step { border-top-color: transparent; }
+.plain__steps .step.is-lit .plain__n { color: var(--accent); }
+.plain__steps .step:not(.is-lit) .plain__n { color: var(--ink-3); }
+#approach .steps__line { margin-top: 0; }
+@media (max-width: 1000px) { .plain__grid--4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 720px) {
+  .hero--plain { padding: 120px 0 100px; min-height: 0; }
+  .plain { padding: 80px 0; }
+  .plain__grid--2, .plain__grid--3, .plain__grid--4 { grid-template-columns: 1fr; gap: 36px; }
+  .plain__steps .step { border-top-color: var(--line-2); }
+  #approach .steps__line { display: none; }
+}

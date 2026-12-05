@@ -114,7 +114,6 @@
           ctx.fillRect(x - r / 2, y - r / 2, r, r);
         }
       }
-      if (!reduce && frame % 90 === 0 && boxes.length < 4) spawn();
       boxes = boxes.filter((b) => b.t < b.life);
       boxes.forEach((b) => {
         b.t++;
