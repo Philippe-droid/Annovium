@@ -1,9 +1,11 @@
 # Quavium AI website
 
-Public website for **Quavium AI** (quavium.com), the machine intelligence company (task design, evaluation, ML engineering and expert data), built to win trust and book calls. Plain static HTML/CSS/JS, no build step. On Vercel, set the project Root Directory to `website`.
+Public website for **Quavium AI** (quavium.com), which designs hard tasks for frontier models, judges model responses and writes expert training data. The site is aimed at clients (AI teams) and built to win trust and book calls. Plain static HTML/CSS/JS, no build step. On Vercel, set the project Root Directory to `website`.
 
 ```
-index.html        all sections
+index.html        the homepage
+privacy.html      privacy policy (draft)
+terms.html        terms of use (draft)
 styles.css        design system + layout
 script.js         interactions (no dependencies)
 assets/favicon.svg
@@ -11,28 +13,15 @@ assets/favicon.svg
 
 Run locally: `python3 -m http.server` and open http://localhost:8000.
 
-## Swapping placeholders
+## Purpose and content
 
-Every placeholder element has `class="ph"`. Open the site with **`?ph=1`** (or press **Shift+P**) to outline them all in pink. The dashed **Draft** button in the bottom-left corner does the same; delete it (marked in `index.html`) before launch.
+The site's job is to show that Quavium AI is a real, established company without naming the founders. Sections: hero, "Our view" statement, what we do (four cards), how we work (three principles and three engagement steps), security and confidentiality (four cards), FAQ, closing call to action, footer. Plus `privacy.html` and `terms.html`.
 
-| What | Where |
-| --- | --- |
-| Announcement pill | Hero, `.pill` |
-| Hero sub-headline | Hero, `.hero__sub` |
-| Client logos | `.marquee` (replace the `.wm` spans with `<img>` logos) |
-| Stats (accuracy, turnaround, QA layers, % in Canada) | `.stats` → `data-count` values |
-| Service descriptions | `.svc__panel` paragraphs |
-| Process timings + copy | `.steps` |
-| Accuracy targets | `.targets` (`--v` sets bar width) |
-| Security claims (PIPEDA, encryption, SOC 2 status) | `.sec` cards (only keep what's true) |
-| Testimonial | `.testimonial` |
-| Company story, founded year, HQ, team size | `#about` |
-| Team names, roles, bios | `.team` (`data-i` = initials; swap for `<img>` headshots) |
-| Social share image (`assets/og.png`, 1200×630) | Regenerate if the headline changes |
-| Booking link | `#book` → `href="https://cal.com/"` |
-| Form backend | `form.quote[data-endpoint]` (Formspree, Basin, etc.). Empty = opens a pre-filled email to hello@quavium.com |
-| Annotator pay range + apply link | `#careers` |
-| Privacy policy / Terms links, address | footer |
+Rules: no names, backgrounds, stats, client logos, testimonials or made-up numbers, and nothing that implies existing clients. Keep copy general rather than spelling out process.
+
+**Book a call** is the only call to action. Until there's a scheduler, every button is a `mailto:hello@quavium.com` link; swap them all (on every page) for the scheduler URL when you have one.
+
+Before launch: have the privacy policy and terms reviewed, and add the legal company name and governing law. Add the social share image (`assets/og.png`, 1200×630).
 
 ## Brand
 

@@ -1,6 +1,6 @@
 # Quavium AI
 
-Quavium AI is a Canadian (British Columbia) **machine intelligence** company. Our ML engineers and domain experts design adversarial tasks that break models, build evaluation tooling, and produce the expert training data (RLHF, demonstrations, multimodal annotation) that fixes what they find. All with multi-layer QA and Canadian data residency.
+Quavium AI designs the hard problems frontier models can't solve yet, judges model responses the way an expert would, and writes the data that teaches models to do better. We start with software and ML engineering, and every task goes through three layers of review.
 
 ## Repository layout
 
