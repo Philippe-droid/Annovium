@@ -1,4 +1,4 @@
-/* Annovium AI — interactions. No dependencies. */
+/* Quavium AI — interactions. No dependencies. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -348,7 +348,7 @@
         } else {
           // No backend configured yet: open a pre-filled email instead.
           const body = Object.entries(data).map(([k, v]) => `${k.replace(/_/g, " ")}: ${v || "-"}`).join("\n");
-          location.href = `mailto:hello@annovium.app?subject=${encodeURIComponent("Quote request: " + data.data_type)}&body=${encodeURIComponent(body)}`;
+          location.href = `mailto:hello@quavium.com?subject=${encodeURIComponent("Quote request: " + data.data_type)}&body=${encodeURIComponent(body)}`;
         }
         $(".form__ok", form).hidden = false;
       } catch (err) {
