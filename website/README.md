@@ -1,6 +1,6 @@
-# Annovium AI website
+# Quavium AI website
 
-Public website for **Annovium AI** (annovium.com), the machine intelligence company (task design, evaluation, ML engineering and expert data), built to win trust and book calls. Plain static HTML/CSS/JS, no build step. On Vercel, set the project Root Directory to `website`.
+Public website for **Quavium AI** (quavium.com), the machine intelligence company (task design, evaluation, ML engineering and expert data), built to win trust and book calls. Plain static HTML/CSS/JS, no build step. On Vercel, set the project Root Directory to `website`.
 
 ```
 index.html        all sections
@@ -26,11 +26,11 @@ Every placeholder element has `class="ph"`. Open the site with **`?ph=1`** (or p
 | Accuracy targets | `.targets` (`--v` sets bar width) |
 | Security claims (PIPEDA, encryption, SOC 2 status) | `.sec` cards (only keep what's true) |
 | Testimonial | `.testimonial` |
-| Name story, company story, founded year, HQ, team size | `#about` |
+| Company story, founded year, HQ, team size | `#about` |
 | Team names, roles, bios | `.team` (`data-i` = initials; swap for `<img>` headshots) |
 | Social share image (`assets/og.png`, 1200×630) | Regenerate if the headline changes |
 | Booking link | `#book` → `href="https://cal.com/"` |
-| Form backend | `form.quote[data-endpoint]` (Formspree, Basin, etc.). Empty = opens a pre-filled email to hello@annovium.app |
+| Form backend | `form.quote[data-endpoint]` (Formspree, Basin, etc.). Empty = opens a pre-filled email to hello@quavium.com |
 | Annotator pay range + apply link | `#careers` |
 | Privacy policy / Terms links, address | footer |
 
