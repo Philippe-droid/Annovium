@@ -248,3 +248,108 @@
   }
 
 })();
+
+/* ---------- Book a call: enquiry form in a pop-up ----------
+   ENDPOINT: paste a form backend URL (Formspree, Basin, Getform, a Vercel function...)
+   to receive submissions as JSON. Left empty, the form opens a pre-filled email to EMAIL.
+   SCHEDULER: optional booking link (Cal.com, Calendly). If set, the thank-you screen offers it. */
+(() => {
+  const BOOKING = { ENDPOINT: "", EMAIL: "hello@quavium.com", SCHEDULER: "" };
+  const triggers = document.querySelectorAll("[data-book]");
+  if (!triggers.length || !window.HTMLDialogElement) return;
+
+  const opt = (list) => list.map((v) => `<option>${v}</option>`).join("");
+  const dlg = document.createElement("dialog");
+  dlg.className = "book";
+  dlg.setAttribute("aria-labelledby", "book-title");
+  dlg.innerHTML = `
+    <form class="book__form" novalidate>
+      <button type="button" class="book__x" aria-label="Close" data-close>×</button>
+      <div class="book__step" data-step="form">
+        <p class="eyebrow">Book a call</p>
+        <h2 id="book-title">Tell us about <span class="serif">your project.</span></h2>
+        <p class="book__lede">A few details help us come to the call prepared. We reply within one business day.</p>
+        <div class="book__grid">
+          <label><span>First name</span><input name="first_name" autocomplete="given-name" required /></label>
+          <label><span>Last name</span><input name="last_name" autocomplete="family-name" required /></label>
+          <label><span>Work email</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label><span>Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel" /></label>
+          <label><span>Company</span><input name="company" autocomplete="organization" required /></label>
+          <label><span>Your role</span><input name="role" autocomplete="organization-title" placeholder="e.g. ML lead, Head of research" /></label>
+          <label><span>Company website <em>optional</em></span><input name="website" type="url" inputmode="url" placeholder="https://" /></label>
+          <label><span>What are you looking for?</span><select name="interest" required><option value="">Choose one</option>${opt(["Evaluation tasks", "Expert judgments", "Reference solutions", "Tooling", "A mix of these", "Not sure yet"])}</select></label>
+          <label><span>Field or domain <em>optional</em></span><input name="domain" placeholder="e.g. finance, medicine, software" /></label>
+          <label><span>When do you want to start?</span><select name="timeline" required><option value="">Choose one</option>${opt(["As soon as possible", "Within a month", "In 1 to 3 months", "Just exploring"])}</select></label>
+          <label class="book__wide"><span>What's going on, and why are you reaching out?</span><textarea name="message" rows="4" required placeholder="What your model needs to get better at, what you've tried, and any deadlines."></textarea></label>
+          <label class="book__wide"><span>How did you hear about us? <em>optional</em></span><input name="source" /></label>
+        </div>
+        <label class="book__check"><input type="checkbox" name="consent" required /><span>I agree that Quavium AI may contact me about this enquiry, as described in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+        <input type="text" name="_gotcha" class="book__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="book__err" role="alert" hidden></p>
+        <button type="submit" class="btn btn--primary btn--lg btn--block">Send request <span class="btn__arrow">→</span></button>
+      </div>
+      <div class="book__step" data-step="done" hidden>
+        <p class="eyebrow">Request received</p>
+        <h2>Thanks, <span class="serif" data-name>we'll be in touch.</span></h2>
+        <p class="book__lede" data-done-msg>We'll reply within one business day to set up a time.</p>
+        <a class="btn btn--primary btn--lg" data-sched hidden target="_blank" rel="noopener">Pick a time now <span class="btn__arrow">→</span></a>
+        <button type="button" class="btn btn--ghost btn--lg" data-close>Close</button>
+      </div>
+    </form>`;
+  document.body.appendChild(dlg);
+
+  const form = dlg.querySelector("form"), err = dlg.querySelector(".book__err");
+  const stepForm = dlg.querySelector('[data-step="form"]'), stepDone = dlg.querySelector('[data-step="done"]');
+  const open = (e) => {
+    e && e.preventDefault();
+    stepForm.hidden = false; stepDone.hidden = true; err.hidden = true;
+    dlg.showModal(); document.documentElement.classList.add("book-open");
+    setTimeout(() => form.first_name.focus(), 50);
+  };
+  const close = () => dlg.close();
+  dlg.addEventListener("close", () => document.documentElement.classList.remove("book-open"));
+  triggers.forEach((t) => t.addEventListener("click", open));
+  dlg.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", close));
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+  if (location.hash === "#book") open();
+
+  form.addEventListener("input", (e) => e.target.classList.remove("invalid"));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (form._gotcha.value) return;
+    let bad = null;
+    form.querySelectorAll("[required]").forEach((el) => {
+      const v = el.type === "checkbox" ? el.checked : el.value.trim();
+      const ok = v && (el.type !== "email" || /^\S+@\S+\.\S+$/.test(el.value));
+      el.classList.toggle("invalid", !ok); if (!ok && !bad) bad = el;
+    });
+    if (bad) { err.textContent = "Please fill in the highlighted fields."; err.hidden = false; bad.focus(); return; }
+    err.hidden = true;
+
+    const fd = new FormData(form); fd.delete("_gotcha");
+    const data = Object.fromEntries(fd.entries());
+    data.consent = "yes"; data.page = location.href; data.submitted_at = new Date().toISOString();
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.firstChild.textContent = "Sending… ";
+    try {
+      if (BOOKING.ENDPOINT) {
+        const res = await fetch(BOOKING.ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+        if (!res.ok) throw new Error(res.status);
+      } else {
+        const labels = { first_name: "First name", last_name: "Last name", email: "Email", phone: "Phone", company: "Company", role: "Role", website: "Website", interest: "Looking for", domain: "Field", timeline: "Start", message: "Details", source: "Heard about us" };
+        const body = Object.entries(labels).map(([k, l]) => `${l}: ${data[k] || "-"}`).join("\n");
+        location.href = `mailto:${BOOKING.EMAIL}?subject=${encodeURIComponent(`Book a call: ${data.company}`)}&body=${encodeURIComponent(body)}`;
+        dlg.querySelector("[data-done-msg]").textContent = "Your email app should open with your details filled in. Press send and we'll reply within one business day.";
+      }
+      dlg.querySelector("[data-name]").textContent = `${data.first_name}.`;
+      const s = dlg.querySelector("[data-sched]");
+      if (BOOKING.SCHEDULER) { s.href = BOOKING.SCHEDULER; s.hidden = false; }
+      stepForm.hidden = true; stepDone.hidden = false;
+      form.reset();
+    } catch (x) {
+      err.textContent = `Something went wrong. Please try again, or email ${BOOKING.EMAIL}.`; err.hidden = false;
+    } finally {
+      btn.disabled = false; btn.firstChild.textContent = "Send request ";
+    }
+  });
+})();
